@@ -45,3 +45,4 @@ next-env.d.ts
 /.impeccable/
 /.claude/
 /skills-lock.json
+node_modules

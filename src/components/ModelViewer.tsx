@@ -147,7 +147,7 @@ export default function ModelViewer({
         className="font-mono text-xs tracking-wide"
         style={{ color: fallbackText }}
       >
-        Couldn&apos;t load 3D preview — refresh to retry
+        Couldn&apos;t load 3D preview, refresh to retry
       </span>
     </div>
   );

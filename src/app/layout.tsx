@@ -24,23 +24,23 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Ethan Buskell — Engineering Portfolio",
+  title: "Ethan Buskell | Engineering Portfolio",
   description:
-    "Aspiring mechanical engineer. Predicted A* in Further Maths, Maths, Computer Science, and Physics.",
+    "Mechanical Engineering student at the University of Bath. Further Maths (A), Maths (A*), Physics (A), Computer Science (A).",
   // Link unfurls (shared to a tutor/recruiter). Add an /og.png (1200×630) for a
   // preview image; the text fields below already give a clean card without one.
   openGraph: {
-    title: "Ethan Buskell — Engineering Portfolio",
+    title: "Ethan Buskell | Engineering Portfolio",
     description:
-      "Aspiring mechanical engineer. Predicted A* in Further Maths, Maths, Computer Science, Physics. CAD, 3D printing, hardware, and software.",
+      "Mechanical Engineering student at the University of Bath. CAD, CNC machining, hardware, and software.",
     type: "website",
     locale: "en_GB",
   },
   twitter: {
     card: "summary",
-    title: "Ethan Buskell — Engineering Portfolio",
+    title: "Ethan Buskell | Engineering Portfolio",
     description:
-      "Aspiring mechanical engineer — CAD, 3D printing, hardware, and software.",
+      "Mechanical Engineering student, CAD, CNC machining, hardware, and software.",
   },
 };
 

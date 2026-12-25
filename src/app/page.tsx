@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-import { Mail, ArrowUpRight, Menu, X } from "lucide-react";
+import { Mail, ArrowUpRight, Menu, X, Box, Download } from "lucide-react";
 import { Github, Linkedin } from "@/components/BrandIcons";
 import Reveal from "@/components/Reveal";
 import CadCard, { type CadTheme } from "@/components/CadCard";
@@ -10,11 +11,16 @@ import CursorBackground from "@/components/CursorBackground";
 import {
   hero,
   about,
+  education,
+  engineeringExperience,
+  financeExperience,
   experience,
   projects,
   cadModels,
   cadNote,
   skills,
+  leadership,
+  interests,
   contact,
   navLinks,
   projectCategories,
@@ -157,7 +163,7 @@ export default function Home() {
           </div>
           <div className="flex items-center gap-2">
             <a
-              href={contact.cv}
+              href={contact.cvEngineering}
               className="rounded-[2px] bg-[#CE3F26] px-3 py-1.5 font-mono text-xs text-white transition-colors hover:bg-[#B5341E]"
             >
               Download CV
@@ -250,22 +256,14 @@ export default function Home() {
 
         {/* About */}
         <Reveal id="about" className="py-24">
-          <SpecHeading title="About" meta="Norwich School · sixth form" />
+          <SpecHeading title="About" meta="University of Bath · Mech Eng" />
           <div className="mt-8 grid gap-12 md:grid-cols-[1.4fr_1fr]">
             <p className="text-pretty text-lg leading-relaxed text-[#14161C]/85">{about.body}</p>
             <div>
               <p className="font-mono text-xs uppercase tracking-widest text-[#5A5C64]">
-                Predicted grades
+                Snapshot
               </p>
-              <ul className="mt-3">
-                {about.predictedGrades.map((g) => (
-                  <li key={g} className="flex items-center justify-between border-b border-[#14161C]/12 py-2.5 text-sm">
-                    <span className="text-[#14161C]/85">{g}</span>
-                    <span className="font-mono text-[#CE3F26]">A*</span>
-                  </li>
-                ))}
-              </ul>
-              <ul className="mt-5 space-y-2">
+              <ul className="mt-3 space-y-2">
                 {about.highlights.map((h) => (
                   <li key={h} className="flex items-start gap-2 font-mono text-xs text-[#5A5C64]">
                     <span aria-hidden="true" className="mt-1.5 h-1.5 w-1.5 shrink-0 bg-[#CE3F26]" />
@@ -277,7 +275,37 @@ export default function Home() {
           </div>
         </Reveal>
 
-        {/* Projects — grouped by type so range reads at a glance */}
+        {/* Education */}
+        <Reveal id="education" className="py-24">
+          <SpecHeading title="Education" meta={`${education.length} institutions`} />
+          <div className="mt-8 divide-y divide-[#14161C]/12">
+            {education.map((e) => (
+              <div
+                key={`${e.institution}-${e.course}`}
+                className="grid gap-3 py-6 first:pt-0 md:grid-cols-[1fr_1.7fr]"
+              >
+                <div>
+                  <h3 className="font-display text-lg font-medium text-[#14161C]">{e.institution}</h3>
+                  <p className="mt-1 font-mono text-xs text-[#5A5C64]">
+                    {e.course} · {e.dates}
+                  </p>
+                </div>
+                {e.points && (
+                  <ul className="space-y-1.5">
+                    {e.points.map((pt) => (
+                      <li key={pt} className="flex gap-2 text-pretty text-sm text-[#5A5C64]">
+                        <span aria-hidden="true" className="mt-[7px] h-1.5 w-1.5 shrink-0 bg-[#CE3F26]" />
+                        {pt}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            ))}
+          </div>
+        </Reveal>
+
+        {/* Projects: grouped by type so range reads at a glance */}
         <Reveal id="projects" className="py-24">
           <SpecHeading title="Projects" meta={`${projects.length} builds`} />
           <div className="mt-10 space-y-12">
@@ -297,6 +325,29 @@ export default function Home() {
                       }`;
                       const content = (
                         <>
+                          {/* Photo/CAD slot: a real photo once supplied, otherwise an empty
+                              placeholder — see the matching TODO comment next to this
+                              project's data entry in src/content/portfolio.ts. */}
+                          {p.photo ? (
+                            <div className="relative mb-3 h-40 w-full overflow-hidden rounded-[2px] border border-[#14161C]/15">
+                              <Image
+                                src={p.photo}
+                                alt={p.name}
+                                fill
+                                className="object-cover"
+                                sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                              />
+                            </div>
+                          ) : (
+                            p.mediaPlaceholder && (
+                              <div className="mb-3 flex items-center justify-center gap-2 rounded-[2px] border border-dashed border-[#14161C]/25 bg-[#14161C]/[0.03] px-3 py-5 text-center">
+                                <Box size={14} className="shrink-0 text-[#CE3F26]" />
+                                <span className="font-mono text-[11px] uppercase tracking-wider text-[#5A5C64]">
+                                  TODO: {p.mediaPlaceholder}
+                                </span>
+                              </div>
+                            )
+                          )}
                           <div className="flex items-start justify-between gap-3">
                             <div className="flex items-center gap-2">
                               <h3 className="font-display font-medium text-[#14161C]">{p.name}</h3>
@@ -311,6 +362,16 @@ export default function Home() {
                             )}
                           </div>
                           <p className="mt-2 text-pretty text-sm leading-relaxed text-[#5A5C64]">{p.description}</p>
+                          {p.points && (
+                            <ul className="mt-2 space-y-1.5">
+                              {p.points.map((pt) => (
+                                <li key={pt} className="flex gap-2 text-pretty text-sm text-[#5A5C64]">
+                                  <span aria-hidden="true" className="mt-[7px] h-1.5 w-1.5 shrink-0 bg-[#CE3F26]" />
+                                  {pt}
+                                </li>
+                              ))}
+                            </ul>
+                          )}
                           {p.modules && (
                             <div className="mt-3 flex flex-wrap gap-1.5">
                               {p.modules.map((m) => (
@@ -335,7 +396,7 @@ export default function Home() {
                           href={p.href}
                           target="_blank"
                           rel="noreferrer"
-                          aria-label={`${p.name} — open live site (opens in a new tab)`}
+                          aria-label={`${p.name}: open live site (opens in a new tab)`}
                           className={cardClass}
                         >
                           {content}
@@ -383,9 +444,91 @@ export default function Home() {
           </div>
         </Reveal>
 
-        {/* Experience — after the engineering evidence */}
+        {/* Engineering Experience: directly above Work Experience */}
         <Reveal id="experience" className="py-24">
-          <SpecHeading title="Experience" meta={`${experience.length} roles`} />
+          <SpecHeading title="Engineering Experience" meta={`${engineeringExperience.length} roles`} />
+          <div className="mt-8 divide-y divide-[#14161C]/12">
+            {engineeringExperience.map((role) => (
+              <div
+                key={`${role.role}-${role.org}`}
+                className="grid gap-3 py-6 first:pt-0 md:grid-cols-[1fr_1.7fr]"
+              >
+                <div>
+                  <h3 className="font-display text-lg font-medium text-[#14161C]">{role.role}</h3>
+                  <p className="mt-1 font-mono text-xs text-[#5A5C64]">
+                    {role.org}
+                    {role.location ? ` · ${role.location}` : ""} · {role.dates}
+                  </p>
+                </div>
+                <div>
+                  <ul className="space-y-1.5">
+                    {role.points.map((pt) => (
+                      <li key={pt} className="flex gap-2 text-pretty text-sm text-[#5A5C64]">
+                        <span aria-hidden="true" className="mt-[7px] h-1.5 w-1.5 shrink-0 bg-[#CE3F26]" />
+                        {pt}
+                      </li>
+                    ))}
+                  </ul>
+                  {/* Photo/CAD slot: a real photo once supplied, otherwise an empty
+                      placeholder, see the matching TODO comment next to this role's
+                      data entry in src/content/portfolio.ts. */}
+                  {role.photo ? (
+                    <div className="relative mt-3 h-48 w-full max-w-md overflow-hidden rounded-[2px] border border-[#14161C]/15">
+                      <Image
+                        src={role.photo}
+                        alt={`${role.role}, ${role.org}`}
+                        fill
+                        className="object-cover"
+                        sizes="(min-width: 768px) 28rem, 100vw"
+                      />
+                    </div>
+                  ) : (
+                    role.mediaPlaceholder && (
+                      <div className="mt-3 flex items-center gap-2 rounded-[2px] border border-dashed border-[#14161C]/25 bg-[#14161C]/[0.03] px-3 py-4">
+                        <Box size={14} className="shrink-0 text-[#CE3F26]" />
+                        <span className="font-mono text-[11px] uppercase tracking-wider text-[#5A5C64]">
+                          TODO: {role.mediaPlaceholder}
+                        </span>
+                      </div>
+                    )
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </Reveal>
+
+        {/* Finance & Markets */}
+        <Reveal id="finance" className="py-24">
+          <SpecHeading title="Finance & Markets" meta={`${financeExperience.length} programmes`} />
+          <div className="mt-8 divide-y divide-[#14161C]/12">
+            {financeExperience.map((role) => (
+              <div
+                key={`${role.role}-${role.org}`}
+                className="grid gap-3 py-6 first:pt-0 md:grid-cols-[1fr_1.7fr]"
+              >
+                <div>
+                  <h3 className="font-display text-lg font-medium text-[#14161C]">{role.role}</h3>
+                  <p className="mt-1 font-mono text-xs text-[#5A5C64]">
+                    {role.org} · {role.dates}
+                  </p>
+                </div>
+                <ul className="space-y-1.5">
+                  {role.points.map((pt) => (
+                    <li key={pt} className="flex gap-2 text-pretty text-sm text-[#5A5C64]">
+                      <span aria-hidden="true" className="mt-[7px] h-1.5 w-1.5 shrink-0 bg-[#CE3F26]" />
+                      {pt}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </Reveal>
+
+        {/* Work Experience */}
+        <Reveal id="work" className="py-24">
+          <SpecHeading title="Work Experience" meta={`${experience.length} roles`} />
           <div className="mt-8 divide-y divide-[#14161C]/12">
             {experience.map((job) => (
               <div
@@ -396,6 +539,7 @@ export default function Home() {
                   <h3 className="font-display text-lg font-medium text-[#14161C]">{job.role}</h3>
                   <p className="mt-1 font-mono text-xs text-[#5A5C64]">
                     {job.org} · {job.location}
+                    {job.dates ? ` · ${job.dates}` : ""}
                   </p>
                 </div>
                 <ul className="space-y-1.5">
@@ -411,6 +555,32 @@ export default function Home() {
           </div>
         </Reveal>
 
+        {/* Leadership & Activities */}
+        <Reveal id="leadership" className="py-24">
+          <SpecHeading title="Leadership & Activities" meta={`${leadership.length} roles`} />
+          <ul className="mt-8 space-y-3">
+            {leadership.map((item) => (
+              <li key={item} className="flex items-start gap-2.5 text-pretty text-sm text-[#5A5C64]">
+                <span aria-hidden="true" className="mt-[7px] h-1.5 w-1.5 shrink-0 bg-[#CE3F26]" />
+                {item}
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+
+        {/* Interests */}
+        <Reveal id="interests" className="py-24">
+          <SpecHeading title="Interests" />
+          <ul className="mt-8 grid gap-3 md:grid-cols-2">
+            {interests.map((item) => (
+              <li key={item} className="flex items-start gap-2.5 text-pretty text-sm text-[#5A5C64]">
+                <span aria-hidden="true" className="mt-[7px] h-1.5 w-1.5 shrink-0 bg-[#CE3F26]" />
+                {item}
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+
         {/* Contact */}
         <Reveal id="contact" className="py-24">
           <SpecHeading title="Get in touch" />
@@ -418,6 +588,20 @@ export default function Home() {
             Open to engineering opportunities, collaborations, and conversations.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
+            <a
+              href={contact.cvEngineering}
+              className="inline-flex items-center gap-2 rounded-[2px] bg-[#CE3F26] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#B5341E]"
+            >
+              <Download size={16} /> CV: Engineering
+            </a>
+            <a
+              href={contact.cvFinance}
+              className="inline-flex items-center gap-2 rounded-[2px] bg-[#CE3F26] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#B5341E]"
+            >
+              <Download size={16} /> CV: Finance
+            </a>
+          </div>
+          <div className="mt-3 flex flex-wrap gap-3">
             <a
               href={`mailto:${contact.email}`}
               className="inline-flex items-center gap-2 rounded-[2px] border border-[#14161C]/25 px-5 py-2.5 text-sm transition-colors hover:border-[#CE3F26]"
@@ -431,11 +615,13 @@ export default function Home() {
               <Linkedin size={16} /> LinkedIn
             </a>
           </div>
-          <p className="mt-8 font-mono text-xs text-[#5A5C64]">Location — {contact.location}</p>
+          <p className="mt-8 font-mono text-xs text-[#5A5C64]">
+            Location: {contact.location} · {contact.citizenship}
+          </p>
         </Reveal>
 
         <footer className="border-t border-[#14161C]/15 py-8 font-mono text-xs text-[#5A5C64]">
-          © {new Date().getFullYear()} {hero.name} — built with Next.js
+          © {new Date().getFullYear()} {hero.name} | built with Next.js
         </footer>
       </main>
     </div>
